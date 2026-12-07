@@ -33,7 +33,7 @@ NS_ :
 
 BS_:
 
-BU_: Vector__XXX AMS BMS VCU Inverter InverterCooling Precharge Dashboard PowerDistribution Pedalbox
+BU_: Vector__XXX AMS BMS VCU Inverter InverterCooling Precharge Dashboard PowerDistribution Pedalbox RES AS_System DataLogger CubeMars_AK
 
 BO_ 1 Error: 1 Vector__XXX
  SG_ error_code : 0|8@1+ (1,0) [0|255] "" Vector__XXX
@@ -361,9 +361,108 @@ BO_ 1652 GpsSpeed: 8 Jetson
  SG_ gps_speed : 0|32@1+ (1,0) [0|200] "m/s" Vector__XXX
  SG_ gps_speed_accuracy : 32|32@1+ (1,0) [0|200] "m/s" Vector__XXX
 
+BO_ 0 NmtNodeControl: 2 Vector__XXX
+ SG_ nmt_command : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ nmt_node_id : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1280 DvDrivingDynamics1: 8 AS_System
+ SG_ Speed_actual : 0|8@1+ (1,0) [0|255] "km/h" DataLogger
+ SG_ Speed_target : 8|8@1+ (1,0) [0|255] "km/h" DataLogger
+ SG_ Steering_angle_actual : 16|8@1- (0.5,0) [-64|63.5] "deg" DataLogger
+ SG_ Steering_angle_target : 24|8@1- (0.5,0) [-64|63.5] "deg" DataLogger
+ SG_ Brake_hydr_actual : 32|8@1+ (1,0) [0|100] "%" DataLogger
+ SG_ Brake_hydr_target : 40|8@1+ (1,0) [0|100] "%" DataLogger
+ SG_ Motor_moment_actual : 48|8@1- (1,0) [-128|127] "%" DataLogger
+ SG_ Motor_moment_target : 56|8@1- (1,0) [-128|127] "%" DataLogger
+
+BO_ 1281 DvDrivingDynamics2: 6 AS_System
+ SG_ Acceleration_longitudinal : 0|16@1- (0.001953125,0) [-64|64] "m/s2" DataLogger
+ SG_ Acceleration_lateral : 16|16@1- (0.001953125,0) [-64|64] "m/s2" DataLogger
+ SG_ Yaw_rate : 32|16@1- (0.0078125,0) [-256|256] "deg/s" DataLogger
+
+BO_ 1282 DvSystemStatus: 5 AS_System
+ SG_ AS_state : 0|3@1+ (1,0) [0|7] "" DataLogger
+ SG_ ASB_EBS_state : 3|2@1+ (1,0) [0|3] "" DataLogger
+ SG_ AMI_state : 5|3@1+ (1,0) [0|7] "" DataLogger
+ SG_ Steering_state : 8|1@1+ (1,0) [0|1] "" DataLogger
+ SG_ ASB_redundancy_state : 9|2@1+ (1,0) [0|3] "" DataLogger
+ SG_ Lap_counter : 11|4@1+ (1,0) [0|15] "" DataLogger
+ SG_ Cones_count_actual : 15|8@1+ (1,0) [0|255] "" DataLogger
+ SG_ Cones_count_all : 23|17@1+ (1,0) [0|131071] "" DataLogger
+
+BO_ 1297 DvAsfCustom1: 8 AS_System
+ SG_ asf_custom_1_raw : 0|64@1+ (1,0) [0|0] "" DataLogger
+
+BO_ 1298 DvAsfCustom2: 8 AS_System
+ SG_ asf_custom_2_raw : 0|64@1+ (1,0) [0|0] "" DataLogger
+
+BO_ 1299 DvAsfCustom3: 8 AS_System
+ SG_ asf_custom_3_raw : 0|64@1+ (1,0) [0|0] "" DataLogger
+
+BO_ 1300 DvAsfCustom4: 8 AS_System
+ SG_ asf_custom_4_raw : 0|64@1+ (1,0) [0|0] "" DataLogger
+
+BO_ 1301 DvAsfCustom5: 8 AS_System
+ SG_ asf_custom_5_raw : 0|64@1+ (1,0) [0|0] "" DataLogger
+
+BO_ 1796 ResBootup: 1 RES
+ SG_ res_bootup_state : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2147483752 AkSetDuty_0x68: 4 Vector__XXX
+ SG_ ak_duty_raw : 7|32@0- (1e-05,0) [-1|1] "" CubeMars_AK
+
+BO_ 2147484008 AkSetCurrent_0x68: 4 Vector__XXX
+ SG_ ak_current_raw : 7|32@0- (0.001,0) [-60|60] "A" CubeMars_AK
+
+BO_ 2147484264 AkSetCurrentBrake_0x68: 4 Vector__XXX
+ SG_ ak_brake_current_raw : 7|32@0- (0.001,0) [0|60] "A" CubeMars_AK
+
+BO_ 2147484520 AkSetRpm_0x68: 4 Vector__XXX
+ SG_ ak_erpm_raw : 7|32@0- (1,0) [-100000|100000] "ERPM" CubeMars_AK
+
+BO_ 2147484776 AkSetPos_0x68: 4 Vector__XXX
+ SG_ ak_pos_deg_raw : 7|32@0- (0.0001,0) [-36000|36000] "deg" CubeMars_AK
+
+BO_ 2147485032 AkSetOrigin_0x68: 1 Vector__XXX
+ SG_ ak_origin_mode : 0|8@1+ (1,0) [0|1] "" CubeMars_AK
+
+BO_ 2147485288 AkSetPosSpd_0x68: 8 Vector__XXX
+ SG_ ak_pos_spd_deg_raw : 7|32@0- (0.0001,0) [-360000|360000] "deg" CubeMars_AK
+ SG_ ak_pos_spd_erpm_raw : 39|16@0- (10,0) [-327680|327670] "ERPM" CubeMars_AK
+ SG_ ak_pos_spd_accel_raw : 55|16@0- (10,0) [0|327670] "ERPM/s" CubeMars_AK
+
+BO_ 2147485800 AkMitCmd_0x68: 8 Vector__XXX
+ SG_ ak_mit_kp_hi : 0|8@1+ (1,0) [0|255] "" CubeMars_AK
+ SG_ ak_mit_kp_lo_kd_hi : 8|8@1+ (1,0) [0|255] "" CubeMars_AK
+ SG_ ak_mit_kd_lo : 16|8@1+ (1,0) [0|255] "" CubeMars_AK
+ SG_ ak_mit_pos_hi : 24|8@1+ (1,0) [0|255] "" CubeMars_AK
+ SG_ ak_mit_pos_lo : 32|8@1+ (1,0) [0|255] "" CubeMars_AK
+ SG_ ak_mit_spd_hi : 40|8@1+ (1,0) [0|255] "" CubeMars_AK
+ SG_ ak_mit_spd_lo_tor_hi : 48|8@1+ (1,0) [0|255] "" CubeMars_AK
+ SG_ ak_mit_tor_lo : 56|8@1+ (1,0) [0|255] "" CubeMars_AK
+
+BO_ 2147487592 AkDisable_0x68: 0 Vector__XXX
+
+BO_ 2147494248 AkFeedbackServo_0x68: 8 CubeMars_AK
+ SG_ ak_fb_pos_deg : 7|16@0- (0.1,0) [-3200|3200] "deg" Vector__XXX
+ SG_ ak_fb_speed_erpm : 23|16@0- (10,0) [-320000|327670] "ERPM" Vector__XXX
+ SG_ ak_fb_iq_current : 39|16@0- (0.01,0) [-60|60] "A" Vector__XXX
+ SG_ ak_fb_temp_mos : 48|8@1- (1,0) [-20|127] "degC" Vector__XXX
+ SG_ ak_fb_error_code : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 2147494504 AkFeedbackPosExt_0x68: 4 CubeMars_AK
+ SG_ ak_fb_pos_32_deg : 7|32@0- (0.01,0) [-21474836.48|21474836.47] "deg" Vector__XXX
+
 VAL_ 21 dashboard_event 1 "R2D button on" 2 "R2D switch on" 3 "R2D switch off" 4 "SW1 on" 5 "SW1 off" 6 "SW2 on" 7 "SW2 off";
 VAL_ 768 user_state 1 "off" 2 "before_precharge" 3 "precharge" 4 "after_precharge" 5 "calibration_min" 6 "calibration_max" 7 "last_step" 8 "on" 9 "test" 16 "bspd";
 VAL_ 772 sdc_index 1 "dashboard" 2 "pedalbox" 3 "ams_in" 4 "ams_out" 5 "precharge_end";
+VAL_ 1282 AS_state 1 "AS_status_off" 2 "AS_status_ready" 3 "AS_status_driving" 4 "AS_status_emergency" 5 "AS_status_finished";
+VAL_ 1282 ASB_EBS_state 1 "ASB_EBS_state_deactivated" 2 "ASB_EBS_state_initial_checkup_passed" 3 "ASB_EBS_state_activated";
+VAL_ 1282 AMI_state 1 "AMI_state_acceleration" 2 "AMI_state_skidpad" 3 "AMI_state_trackdrive" 4 "AMI_state_braketest" 5 "AMI_state_inspection" 6 "AMI_state_autocross";
+VAL_ 1282 ASB_redundancy_state 1 "ASB_redundancy_state_deactivated" 2 "ASB_redundancy_state_engaged" 3 "ASB_redundancy_state_initial_checkup_passed";
+VAL_ 2147485032 ak_origin_mode 0 "temporary_origin" 1 "permanent_origin";
+VAL_ 2147494248 ak_fb_error_code 0 "no_fault" 1 "motor_overtemp" 2 "overcurrent" 3 "overvoltage" 4 "undervoltage" 5 "encoder_fault" 6 "mosfet_overtemp" 7 "motor_stall";
 
 SIG_VALTYPE_ 1652 gps_speed : 1;
 SIG_VALTYPE_ 1652 gps_speed_accuracy : 1;
