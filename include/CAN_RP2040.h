@@ -32,6 +32,7 @@ public:
 
     bool    init()            override;
     void    send(Message msg) override;
+    void    sendExtended(uint32_t id, const uint8_t *data, uint8_t length);
     Message read()            override; 
 
     // available() does the real SPI drain if the ISR flagged a pending frame

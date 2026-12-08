@@ -1,5 +1,10 @@
 #include "CAN_RP2040.h"
 
+// Bit 31 marks an extended (29-bit) frame when Message has no separate `extended` field.
+// Remove this mask if your Message::id type is smaller than 32 bits and you only send 11-bit IDs.
+static constexpr uint32_t CAN_EXT_FLAG = 0x80000000UL;
+static constexpr uint32_t CAN_EXT_MASK = 0x1FFFFFFFUL;
+
 // ── Static instance pointer ───────────────────────────────────────────────────
 CANRP2040* CANRP2040::instance = nullptr;
 
@@ -34,8 +39,22 @@ bool CANRP2040::init()
 // Called from main loop only – SPI is safe here
 void CANRP2040::send(Message message)
 {
-    CAN.beginPacket(message.id);
+    bool isExtended = (static_cast<uint32_t>(message.id) & CAN_EXT_FLAG) != 0;
+    uint32_t id     = static_cast<uint32_t>(message.id) & CAN_EXT_MASK;
+
+    if (isExtended) {
+        CAN.beginExtendedPacket(id);
+    } else {
+        CAN.beginPacket(id);
+    }
     CAN.write(message.data_field.data(), message.packet_size);
+    CAN.endPacket();
+}
+
+void CANRP2040::sendExtended(uint32_t id, const uint8_t *data, uint8_t length)
+{
+    CAN.beginExtendedPacket(id & CAN_EXT_MASK);
+    CAN.write(data, length);
     CAN.endPacket();
 }
 
@@ -68,7 +87,8 @@ void CANRP2040::drainMCP()
         if (size <= 0) break;
 
         RawMessage raw;
-        raw.id          = (uint16_t)CAN.packetId();
+        raw.extended    = CAN.packetExtended();
+        raw.id          = static_cast<uint32_t>(CAN.packetId()) & CAN_EXT_MASK;
         raw.packet_size = (uint16_t)(size > 8 ? 8 : size);  // clamp to 8
 
         // Fixed-size read – no heap allocation
@@ -117,7 +137,7 @@ Message CANRP2040::receive()
     // Convert RawMessage → public Message (vector allocation happens here,
     // safely in the main loop)
     Message msg;
-    msg.id          = raw.id;
+    msg.id          = raw.id | (raw.extended ? CAN_EXT_FLAG : 0UL);
     msg.packet_size = raw.packet_size;
     msg.data_field.assign(raw.data, raw.data + raw.packet_size);
 
