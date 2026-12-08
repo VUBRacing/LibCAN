@@ -369,26 +369,27 @@ SIG_VALTYPE_ 1652 gps_speed : 1;
 SIG_VALTYPE_ 1652 gps_speed_accuracy : 1;
 
 
-BO_ 2147484673 MotorSetPosition: 4 VCU
+
+BO_ 2147484776 MotorSetPosition: 4 VCU
  SG_ motor_cmd_position : 7|32@0- (0.0001,0) [-36000|36000] "deg" Motor
 
-BO_ 2147485185 MotorSetPosSpd: 8 VCU
+BO_ 2147485288 MotorSetPosSpd: 8 VCU
  SG_ motor_cmd_ps_position : 7|32@0- (0.0001,0) [-36000|36000] "deg" Motor
  SG_ motor_cmd_ps_speed : 39|16@0- (10,0) [-327680|327670] "ERPM" Motor
  SG_ motor_cmd_ps_accel : 55|16@0- (10,0) [0|327670] "ERPM/s" Motor
 
-BO_ 2147484929 MotorSetOrigin: 1 VCU
+BO_ 2147485032 MotorSetOrigin: 1 VCU
  SG_ motor_cmd_origin_mode : 7|8@0+ (1,0) [0|1] "" Motor
 
-BO_ 2147494145 MotorFeedback: 8 Motor
+BO_ 2147494248 MotorFeedback: 8 Motor
  SG_ motor_position : 7|16@0- (0.1,0) [-3200|3200] "deg" Vector__XXX
  SG_ motor_speed : 23|16@0- (10,0) [-320000|320000] "ERPM" Vector__XXX
  SG_ motor_iq_current : 39|16@0- (0.01,0) [-60|60] "A" Vector__XXX
  SG_ motor_driver_temp : 55|8@0- (1,0) [-20|127] "degC" Vector__XXX
  SG_ motor_error_code : 63|8@0+ (1,0) [0|255] "" Vector__XXX
 
-BO_ 2147494401 MotorFeedbackPosition: 4 Motor
+BO_ 2147494504 MotorFeedbackPosition: 4 Motor
  SG_ motor_position_fine : 7|32@0- (0.01,0) [-21474836.48|21474836.47] "deg" Vector__XXX
 
-VAL_ 2147494145 motor_error_code 0 "no_fault" 1 "motor_overtemp" 2 "overcurrent" 3 "overvoltage" 4 "undervoltage" 5 "encoder_fault" 6 "mosfet_overtemp" 7 "motor_stall";
-VAL_ 2147484929 motor_cmd_origin_mode 0 "temporary_origin" 1 "permanent_origin";
+VAL_ 2147494248 motor_error_code 0 "no_fault" 1 "motor_overtemp" 2 "overcurrent" 3 "overvoltage" 4 "undervoltage" 5 "encoder_fault" 6 "mosfet_overtemp" 7 "motor_stall";
+VAL_ 2147485032 motor_cmd_origin_mode 0 "temporary_origin" 1 "permanent_origin";
